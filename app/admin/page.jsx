@@ -457,11 +457,11 @@ function BarChart({ data, animate }) {
 }
 
 /* ── Page ─────────────────────────────────────────── */
-export default function DashboardPage({ initialUser }) {
+export default function DashboardPage() {
   const [range, setRange] = useState("Weekly");
   const [now, setNow] = useState(null);
   const [mounted, setMounted] = useState(false);
-  const [userName, setUserName] = useState(initialUser?.name || "");
+  const [userName, setUserName] = useState("");
 
   const { stats, loading: statsLoading, error: statsError } = useDashboardStats();
   const { doctors: liveDoctors } = useDoctors();
