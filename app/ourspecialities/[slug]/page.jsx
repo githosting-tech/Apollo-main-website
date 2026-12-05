@@ -48,7 +48,7 @@ const css = `
 @media (prefers-reduced-motion:reduce){.anim-float,.anim-float-slow,.anim-shimmer,.anim-marquee,.anim-ring,.anim-spin,.text-shine,.hero-in{animation:none!important}}
 `;
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   const specialties = await getActiveSpecialties();
