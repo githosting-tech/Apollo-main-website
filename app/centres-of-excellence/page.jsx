@@ -3,6 +3,8 @@ import CentresHero from "@/components/centres/CentresHero";
 import CentresJourney, { CentreIcon } from "@/components/centres/CentresJourney";
 // import { centresOfExcellence } from "@/data/centresOfExcellence";
 import { getActiveCentres } from "@/lib/centres-service";
+
+export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Centres of Excellence | Advanced Healthcare | Apollo Hospitals Jabalpur",
   description:
