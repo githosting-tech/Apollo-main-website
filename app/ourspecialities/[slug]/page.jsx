@@ -51,11 +51,13 @@ const css = `
 export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
-  const specialties = await getActiveSpecialties();
-
-  return specialties.map((s) => ({
-    slug: s.slug,
-  }));
+  try {
+    const specialties = await getActiveSpecialties();
+    return specialties.map((s) => ({ slug: s.slug }));
+  } catch (err) {
+    console.error("generateStaticParams DB error, skipping:", err.message);
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }) {
