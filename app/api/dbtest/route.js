@@ -14,6 +14,7 @@ export async function GET() {
     const [tables] = await pool.query("SHOW TABLES");
 
     return Response.json({
+      diagnostic_version: "godaddy-db-check-v2",
       ok: true,
       host,
       db: info.db,
@@ -21,10 +22,12 @@ export async function GET() {
     });
   } catch (e) {
     return Response.json({
+      diagnostic_version: "godaddy-db-check-v2",
       ok: false,
       host,
       port: process.env.DB_PORT || null,
       db_name: process.env.DB_NAME || null,
+      has_host: Boolean(process.env.DB_HOST),
       has_user: Boolean(process.env.DB_USER),
       has_password: Boolean(process.env.DB_PASSWORD),
       code: e.code,
