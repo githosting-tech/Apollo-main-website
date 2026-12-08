@@ -44,7 +44,7 @@ export async function POST(request) {
       );
     }
 
-    const baseUrl = "http://139.167.173.43/apollo/Empapi";
+    const baseUrl = "https://apollohospitaljbp.com/Empapi";
     const apiKey = process.env.HIS_PHP_API_KEY;
 
     if (!baseUrl || !apiKey) {

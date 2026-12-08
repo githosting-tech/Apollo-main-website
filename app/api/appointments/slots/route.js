@@ -36,7 +36,7 @@ export async function GET(request) {
       );
     }
 
-    const baseUrl = "http://139.167.173.43/apollo/Empapi";
+    const baseUrl = "https://apollohospitaljbp.com/apollo/Empapi";
 
     if (!baseUrl) {
       throw new Error("HIS PHP API URL is not configured.");
