@@ -3,7 +3,7 @@ import pool from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const host = process.env.APOLLO_DB_HOST || process.env.DB_HOST || null;
+  const host = process.env.DB_HOST || null;
   try {
     const [[info]] = await pool.query("SELECT DATABASE() AS db");
     const [tables] = await pool.query("SHOW TABLES");
