@@ -36,7 +36,7 @@ export async function GET(request) {
       );
     }
 
-    const baseUrl = process.env.HIS_PHP_API_BASE_URL;
+    const baseUrl = "http://139.167.173.43/apollo/Empapi";
 
     if (!baseUrl) {
       throw new Error("HIS PHP API URL is not configured.");

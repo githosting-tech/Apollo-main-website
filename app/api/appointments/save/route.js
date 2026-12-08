@@ -44,7 +44,7 @@ export async function POST(request) {
       );
     }
 
-    const baseUrl = process.env.HIS_PHP_API_BASE_URL;
+    const baseUrl = "http://139.167.173.43/apollo/Empapi";
     const apiKey = process.env.HIS_PHP_API_KEY;
 
     if (!baseUrl || !apiKey) {
