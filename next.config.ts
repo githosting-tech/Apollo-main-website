@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     "192.168.2.17:3000",
     "192.168.2.17",
     "localhost:3000",
-    "127.0.0.1:3000",
+    "10.10.34.68",
   ],
   images: {
     formats: ["image/avif", "image/webp"],

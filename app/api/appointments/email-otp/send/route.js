@@ -259,28 +259,21 @@ export async function POST(request) {
         "OTP sent to your email. It expires in 5 minutes.",
     });
   } catch (error) {
-    // Roll back only if a transaction is active.
-    if (connection && transactionStarted) {
-      try {
-        await connection.rollback();
-      } catch (rollbackError) {
-        console.error(
-          "OTP transaction rollback failed:",
-          rollbackError
-        );
-      }
-    }
+  console.error("OTP ERROR DETAILS:", error);
 
-    console.error("Send appointment OTP error:", error);
-
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Unable to send OTP right now.",
+  return NextResponse.json(
+    {
+      success: false,
+      message: "Unable to send OTP right now.",
+      debug: {
+        code: error.code,
+        message: error.message,
+        sqlMessage: error.sqlMessage,
       },
-      { status: 500 }
-    );
-  } finally {
+    },
+    { status: 500 }
+  );
+} finally {
     // Always release a connection that is still held.
     if (connection) {
       try {
