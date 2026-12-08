@@ -109,8 +109,8 @@ export default function FileUpload({
         {uploading ? (
           <div className="flex flex-col items-center justify-center p-4 text-center">
             <Loader2 className="h-8 w-8 animate-spin text-[#0E526B]" />
-            <p className="mt-2 text-xs font-bold text-[#0E526B]">Uploading to Blob...</p>
-            <p className="mt-0.5 text-[10px] text-slate-400">Storing in Vercel Blob</p>
+            <p className="mt-2 text-xs font-bold text-[#0E526B]">Uploading to GoDaddy...</p>
+            <p className="mt-0.5 text-[10px] text-slate-400">Saving to GoDaddy Server</p>
           </div>
         ) : value ? (
           isPdf ? (
