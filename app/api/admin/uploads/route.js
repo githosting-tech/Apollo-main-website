@@ -152,12 +152,22 @@ import { getAdminSession } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+
 export async function POST(request) {
+  console.log("[UPLOAD-DEBUG] 1. POST route reached");
+
   try {
-    // 1. Verify admin session
+    console.log("[UPLOAD-DEBUG] 2. Checking admin session");
+
     const session = await getAdminSession();
 
+    console.log("[UPLOAD-DEBUG] 3. Admin session check completed", {
+      authenticated: !!session,
+    });
+
     if (!session) {
+      console.log("[UPLOAD-DEBUG] STOP: Unauthorized");
+
       return NextResponse.json(
         {
           success: false,
@@ -167,14 +177,29 @@ export async function POST(request) {
       );
     }
 
-    // 2. Read multipart form data
+    console.log("[UPLOAD-DEBUG] 4. Reading FormData");
+
     const formData = await request.formData();
+
+    console.log("[UPLOAD-DEBUG] 5. FormData received");
 
     const file = formData.get("file");
     const folder = formData.get("folder") || "general";
     const isDocument = formData.get("isDocument") === "true";
 
+    console.log("[UPLOAD-DEBUG] 6. File details", {
+      fileExists: !!file,
+      isFile: !!file && typeof file !== "string",
+      fileName: typeof file !== "string" ? file?.name : null,
+      fileSize: typeof file !== "string" ? file?.size : null,
+      fileType: typeof file !== "string" ? file?.type : null,
+      folder,
+      isDocument,
+    });
+
     if (!file || typeof file === "string") {
+      console.log("[UPLOAD-DEBUG] STOP: Invalid file");
+
       return NextResponse.json(
         {
           success: false,
@@ -184,10 +209,15 @@ export async function POST(request) {
       );
     }
 
-    // 3. Upload to GoDaddy local storage
+    console.log("[UPLOAD-DEBUG] 7. Calling uploadToBlob");
+
     const uploadedFile = await uploadToBlob(file, {
       folder,
       isDocument,
+    });
+
+    console.log("[UPLOAD-DEBUG] 8. uploadToBlob completed", {
+      uploadedFile,
     });
 
     return NextResponse.json({
@@ -197,7 +227,7 @@ export async function POST(request) {
     });
 
   } catch (error) {
-    console.error("GoDaddy upload error:", error);
+    console.error("[UPLOAD-DEBUG] ERROR:", error);
 
     return NextResponse.json(
       {
@@ -210,6 +240,7 @@ export async function POST(request) {
     );
   }
 }
+
 
 export async function DELETE(request) {
   try {
