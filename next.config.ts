@@ -45,6 +45,14 @@ const nextConfig: NextConfig = {
       
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/assets/uploads/:path*",
+        destination: "/api/files/:path*",
+      },
+    ];
+  },
   experimental: {
     optimizePackageImports: [
       "lucide-react",
@@ -205,6 +213,7 @@ async redirects() {
       },
     ];
   },
+
 };
 
 export default nextConfig;
