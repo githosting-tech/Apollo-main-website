@@ -248,9 +248,9 @@ function HeroLive({
       setActiveTab("articles");
   };
 
-  const p1 = articles[1]?.image;
+  const p1 = articles[0]?.image;
   const p2 = "/images/articles/health.webp";
-  const p3 = articles[1]?.image;
+  const p3 = articles[0]?.image;
 
   const liveStats = [
     {
